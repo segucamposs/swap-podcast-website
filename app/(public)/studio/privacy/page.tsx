@@ -47,8 +47,9 @@ export default function StudioPrivacyPage() {
             body: (
               <>
                 <p>
-                  Cuando conectás tu canal con &ldquo;Acceder con Google&rdquo;,
-                  pedimos estos permisos:
+                  Cuando conectás tu cuenta con &ldquo;Acceder con Google&rdquo;,
+                  pedimos estos permisos. Cada uno se pide por separado, y
+                  algunos recién cuando usás la función que los necesita:
                 </p>
                 <ul>
                   <li>
@@ -60,10 +61,26 @@ export default function StudioPrivacyPage() {
                     cómo rinden los clips.
                   </li>
                   <li>
+                    <strong>Ver los informes de YouTube Analytics</strong>{" "}
+                    (yt-analytics.readonly): las estadísticas de tu canal y tus
+                    videos, como vistas y tiempo de visualización. Las usamos
+                    para medir qué funcionó y planificar lo que sigue.
+                  </li>
+                  <li>
                     <strong>Subir videos</strong> (youtube.upload): para
                     publicar como Shorts los clips que aprobaste, con el título
-                    y la descripción que aprobaste. No borramos ni editamos
-                    videos que ya tengas.
+                    y la descripción que aprobaste.
+                  </li>
+                  <li>
+                    <strong>Administrar tus videos de YouTube</strong>{" "}
+                    (youtube.force-ssl): solo para cambiar el título y la
+                    descripción de videos de tu canal, cuando una persona lo
+                    pide desde SWAP Studio. Nunca cambiamos la privacidad ni la
+                    fecha de un video, y nunca borramos videos.
+                  </li>
+                  <li>
+                    <strong>Crear eventos en tu Google Calendar</strong>{" "}
+                    (calendar.events): solo para agendar las grabaciones.
                   </li>
                   <li>
                     <strong>Tu email y nombre de Google</strong>: para crear tu
@@ -119,20 +136,39 @@ export default function StudioPrivacyPage() {
                 </p>
                 <ul>
                   <li>
-                    <strong>Hosting y base de datos</strong> (Vercel, Neon):
-                    donde corre la app y se guardan tus datos.
+                    <strong>Hosting, base de datos y archivos</strong> (Vercel,
+                    Vercel Blob, Neon, Upstash): donde corre la app y se guardan
+                    tus datos y tus videos.
                   </li>
                   <li>
-                    <strong>Modelos de IA</strong> (Anthropic, Google Gemini):
-                    procesan la transcripción y el audio de tus videos para
-                    elegir momentos y escribir textos. Lo hacemos por sus APIs
+                    <strong>Modelos de IA</strong> (Anthropic, Google Gemini,
+                    OpenAI): transcriben el audio de tus videos, eligen
+                    momentos y escriben textos. Los usamos por sus APIs
                     comerciales, que no entrenan sus modelos con lo que les
                     mandamos.
                   </li>
                   <li>
-                    <strong>Otras redes</strong> (Instagram, TikTok, y los
-                    servicios que usamos para publicar y medir ahí): solo si
-                    las conectás vos, para publicar tus clips en esas cuentas.
+                    <strong>Edición de video</strong>: parte de la edición corre
+                    en una computadora del equipo de SWAP, que baja el video, lo
+                    edita con ayuda de Claude (Anthropic) y lo devuelve.
+                  </li>
+                  <li>
+                    <strong>Publicación y diseño</strong> (Zernio, Canva):
+                    Zernio publica en TikTok y LinkedIn; Canva, para piezas de
+                    diseño.
+                  </li>
+                  <li>
+                    <strong>Métricas públicas</strong> (Apify): lee las
+                    estadísticas públicas de tus publicaciones.
+                  </li>
+                  <li>
+                    <strong>Avisos internos</strong> (Telegram): el equipo
+                    recibe avisos sobre el estado de tus publicaciones.
+                  </li>
+                  <li>
+                    <strong>Otras redes</strong> (Instagram, TikTok, LinkedIn):
+                    solo si las conectás vos, para publicar tus clips en esas
+                    cuentas.
                   </li>
                 </ul>
                 <p>
@@ -148,8 +184,8 @@ export default function StudioPrivacyPage() {
             body: (
               <p>
                 SWAP Studio usa solo lo necesario para funcionar: una cookie que
-                mantiene tu sesión iniciada y algunas preferencias de pantalla
-                guardadas en tu navegador. No usamos cookies de publicidad, de
+                mantiene tu sesión iniciada y datos que la app guarda en tu
+                navegador para funcionar, como preferencias de pantalla. No usamos cookies de publicidad, de
                 seguimiento ni de analítica de terceros, así que no hace falta
                 que aceptes nada. Si las borrás, se cierra tu sesión.
               </p>
@@ -228,8 +264,10 @@ export default function StudioPrivacyPage() {
             body: (
               <>
                 <p>
-                  When you connect your channel with &ldquo;Sign in with
-                  Google&rdquo;, we ask for these permissions:
+                  When you connect your account with &ldquo;Sign in with
+                  Google&rdquo;, we ask for these permissions. Each one is
+                  requested separately, and some only when you use the feature
+                  that needs it:
                 </p>
                 <ul>
                   <li>
@@ -241,10 +279,26 @@ export default function StudioPrivacyPage() {
                     perform.
                   </li>
                   <li>
+                    <strong>View YouTube Analytics reports</strong>{" "}
+                    (yt-analytics.readonly): your channel&apos;s and videos&apos;
+                    statistics, such as views and watch time. We use them to
+                    measure what worked and plan what comes next.
+                  </li>
+                  <li>
                     <strong>Upload videos</strong> (youtube.upload): to publish
                     the clips you approved as Shorts, with the title and
-                    description you approved. We never delete or edit videos
-                    you already have.
+                    description you approved.
+                  </li>
+                  <li>
+                    <strong>Manage your YouTube videos</strong>{" "}
+                    (youtube.force-ssl): only to change the title and
+                    description of videos on your channel, when a person asks
+                    for it in SWAP Studio. We never change a video&apos;s
+                    privacy or date, and we never delete videos.
+                  </li>
+                  <li>
+                    <strong>Create events in your Google Calendar</strong>{" "}
+                    (calendar.events): only to schedule recordings.
                   </li>
                   <li>
                     <strong>Your Google email and name</strong>: to create your
@@ -299,19 +353,38 @@ export default function StudioPrivacyPage() {
                 </p>
                 <ul>
                   <li>
-                    <strong>Hosting and database</strong> (Vercel, Neon): where
-                    the app runs and your data is stored.
+                    <strong>Hosting, database and files</strong> (Vercel,
+                    Vercel Blob, Neon, Upstash): where the app runs and your
+                    data and videos are stored.
                   </li>
                   <li>
-                    <strong>AI models</strong> (Anthropic, Google Gemini): they
-                    process your videos&apos; transcript and audio to pick
+                    <strong>AI models</strong> (Anthropic, Google Gemini,
+                    OpenAI): they transcribe your videos&apos; audio, pick
                     moments and write captions. We use their commercial APIs,
                     which do not train their models on what we send.
                   </li>
                   <li>
-                    <strong>Other networks</strong> (Instagram, TikTok, and the
-                    services we use to publish and measure there): only if you
-                    connect them, to publish your clips to those accounts.
+                    <strong>Video editing</strong>: part of the editing runs on
+                    a SWAP team computer, which downloads the video, edits it
+                    with help from Claude (Anthropic) and sends it back.
+                  </li>
+                  <li>
+                    <strong>Publishing and design</strong> (Zernio, Canva):
+                    Zernio publishes to TikTok and LinkedIn; Canva is used for
+                    design pieces.
+                  </li>
+                  <li>
+                    <strong>Public metrics</strong> (Apify): reads the public
+                    statistics of your posts.
+                  </li>
+                  <li>
+                    <strong>Internal alerts</strong> (Telegram): the team gets
+                    alerts about the status of your posts.
+                  </li>
+                  <li>
+                    <strong>Other networks</strong> (Instagram, TikTok,
+                    LinkedIn): only if you connect them, to publish your clips
+                    to those accounts.
                   </li>
                 </ul>
                 <p>
@@ -327,8 +400,8 @@ export default function StudioPrivacyPage() {
             body: (
               <p>
                 SWAP Studio only uses what it needs to work: a cookie that keeps
-                you signed in and a few screen preferences saved in your
-                browser. We use no advertising, tracking or third-party
+                you signed in and data the app saves in your browser to work,
+                such as screen preferences. We use no advertising, tracking or third-party
                 analytics cookies, so there is nothing to accept. If you delete
                 them, you are signed out.
               </p>

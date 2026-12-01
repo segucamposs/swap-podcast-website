@@ -56,11 +56,13 @@ export default function StudioPage() {
             title: "Cómo usa tu cuenta de Google",
             body: (
               <p>
-                Cuando conectás tu canal de YouTube, SWAP Studio te pide
-                permiso para ver tu cuenta de YouTube (para encontrar tus
-                videos y leer sus estadísticas) y para subir videos (para
-                publicar los clips que aprobaste). No hace nada más con tu
-                cuenta. El detalle está en la{" "}
+                Cuando conectás tu cuenta de Google, SWAP Studio te pide
+                permiso para ver tu canal de YouTube y sus estadísticas (para
+                encontrar tus videos y medir cómo rinden), subir videos (para
+                publicar los clips que aprobaste), cambiar el título y la
+                descripción de tus videos (cuando una persona lo pide) y crear
+                eventos en tu Google Calendar (para agendar grabaciones). Nunca
+                borra videos ni cambia su privacidad. El detalle está en la{" "}
                 <Link href="/studio/privacy">política de privacidad</Link>.
               </p>
             ),
@@ -121,11 +123,14 @@ export default function StudioPage() {
             title: "How it uses your Google account",
             body: (
               <p>
-                When you connect your YouTube channel, SWAP Studio asks for
-                permission to view your YouTube account (to find your videos
-                and read their statistics) and to upload videos (to publish the
-                clips you approved). It does nothing else with your account.
-                Details are in the{" "}
+                When you connect your Google account, SWAP Studio asks for
+                permission to view your YouTube channel and its statistics (to
+                find your videos and measure how they perform), upload videos
+                (to publish the clips you approved), change your videos&apos;
+                titles and descriptions (when a person asks for it) and create
+                events in your Google Calendar (to schedule recordings). It
+                never deletes videos or changes their privacy. Details are in
+                the{" "}
                 <Link href="/studio/privacy">privacy policy</Link>.
               </p>
             ),
