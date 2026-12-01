@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Poppins, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import InitialOverlay from "@/components/providers/InitialOverlay";
 import "./globals.css";
 
@@ -66,6 +67,7 @@ export default function RootLayout({
         />
         <InitialOverlay />
         {children}
+        <Analytics />
       </body>
     </html>
   );

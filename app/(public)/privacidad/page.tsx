@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_EMAIL = "somos@swapodcast.com";
-const LAST_UPDATED = "6 de noviembre de 2026";
+const LAST_UPDATED = "1 de diciembre de 2026";
 
 type Section = { id: string; title: string; body: React.ReactNode };
 
@@ -60,6 +60,11 @@ const SECTIONS: Section[] = [
         <li>No guardamos datos sensibles (salud, religión, política, etc.).</li>
         <li>
           No te mandamos publicidad de terceros por mail ni por mensaje directo.
+        </li>
+        <li>
+          No usamos cookies en este sitio. Para saber cuántas personas lo
+          visitan usamos Vercel Web Analytics, que cuenta visitas de forma
+          agregada, sin cookies y sin identificarte.
         </li>
       </ul>
     ),
