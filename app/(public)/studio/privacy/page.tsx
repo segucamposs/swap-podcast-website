@@ -180,14 +180,16 @@ export default function StudioPrivacyPage() {
           },
           {
             id: "cookies",
-            title: "Cookies",
+            title: "Cookies y datos en tu navegador",
             body: (
               <p>
-                SWAP Studio usa solo lo necesario para funcionar: una cookie que
-                mantiene tu sesión iniciada y datos que la app guarda en tu
-                navegador para funcionar, como preferencias de pantalla. No usamos cookies de publicidad, de
-                seguimiento ni de analítica de terceros, así que no hace falta
-                que aceptes nada. Si las borrás, se cierra tu sesión.
+                SWAP Studio guarda en tu navegador una cookie de sesión, el
+                código de acceso, una copia local de los datos de Studio
+                (incluidas estadísticas de YouTube) para que la pantalla abra
+                más rápido, que se borra al cerrar sesión, y el avance de tus
+                tareas. Nada de eso es de seguimiento ni de terceros, así que
+                no hace falta que aceptes nada. Si lo borrás, se cierra tu
+                sesión.
               </p>
             ),
           },
@@ -396,14 +398,15 @@ export default function StudioPrivacyPage() {
           },
           {
             id: "cookies",
-            title: "Cookies",
+            title: "Cookies and data in your browser",
             body: (
               <p>
-                SWAP Studio only uses what it needs to work: a cookie that keeps
-                you signed in and data the app saves in your browser to work,
-                such as screen preferences. We use no advertising, tracking or third-party
-                analytics cookies, so there is nothing to accept. If you delete
-                them, you are signed out.
+                SWAP Studio saves in your browser a session cookie, your access
+                code, a local copy of your Studio data (including YouTube
+                statistics) so the screen opens faster, which is deleted when
+                you sign out, and the progress of your tasks. None of it is
+                tracking or third-party, so there is nothing to accept. If you
+                delete it, you are signed out.
               </p>
             ),
           },
