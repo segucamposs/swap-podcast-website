@@ -40,18 +40,18 @@ export default function SocialSection({ className, children }: SocialSectionProp
   }
 
   return (
-    <section ref={section} id="redes">
+    <section ref={section} id="redes" className="desk:shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]">
       <h2 className={styles.strip} style={{ fontFamily: "inherit" }}>
         <a
           href="#redes"
           onClick={handleClick}
           aria-label={open ? "Seguí swapeando. Volver arriba" : "Seguí swapeando. Ver nuestras redes"}
-          className={`${className} flex h-15 items-center justify-between text-xl font-semibold`}
+          className={`${className} group flex h-15 items-center justify-between text-xl font-semibold`}
         >
           Seguí swapeando.
           <span className={styles.drift}>
             <span
-              className={`-mr-3 flex size-11 items-center justify-center transition-transform duration-700 ease-in-out motion-reduce:transition-none ${open ? "-rotate-90" : "rotate-90"}`}
+              className={`-mr-3 flex size-11 items-center justify-center rounded-full transition-transform duration-700 ease-in-out motion-reduce:transition-none ${open ? "-rotate-90" : "rotate-90"}`}
             >
               <Chevron />
             </span>

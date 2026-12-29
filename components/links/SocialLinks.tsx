@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Magnetic from "@/components/links/Magnetic";
 
 const LINKS = [
   {
@@ -35,24 +36,31 @@ const LINKS = [
 
 export default function SocialLinks() {
   return (
-    <ul role="list" className="border-b border-white/15">
+    <ul
+      role="list"
+      className="border-b border-white/15 desk:-mx-4 desk:flex desk:justify-between desk:border-b-0 desk:py-3"
+    >
       {LINKS.map(({ platform, handle, href, icon }) => (
-        <li key={platform} className="border-t border-white/15">
-          <a
-            href={href}
-            className="flex h-15 items-center gap-3.5 text-lg font-semibold text-white transition-colors duration-100 hover:bg-white/8 active:bg-white/12"
-          >
-            <Image
-              src={icon}
-              alt=""
-              width={28}
-              height={28}
-              // TikTok's icon is black: on a white tile it stays visible.
-              className={`size-7 object-contain ${platform === "TikTok" ? "rounded-md bg-white p-1" : ""}`}
-            />
-            {platform}
-            <span className="ml-auto text-base font-medium text-brand-gray">{handle}</span>
-          </a>
+        <li key={platform} className="border-t border-white/15 desk:border-t-0">
+          <Magnetic>
+            <a
+              href={href}
+              className="flex h-15 items-center gap-3.5 desk:h-12 desk:rounded-full desk:px-4 desk:gap-3 desk:hover:bg-white/10 text-lg font-semibold text-white transition-colors duration-100 hover:bg-white/8 active:bg-white/12"
+            >
+              <Image
+                src={icon}
+                alt=""
+                width={28}
+                height={28}
+                // TikTok's icon is black: on a white tile it stays visible.
+                className={`size-7 object-contain desk:size-6 ${platform === "TikTok" ? "rounded-md bg-white p-1" : ""}`}
+              />
+              <span className="flex flex-1 items-center justify-between desk:flex-none">
+                {platform}
+                <span className="text-base font-medium text-brand-gray desk:hidden">{handle}</span>
+              </span>
+            </a>
+          </Magnetic>
         </li>
       ))}
     </ul>

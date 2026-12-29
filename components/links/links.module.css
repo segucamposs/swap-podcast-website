@@ -57,6 +57,20 @@
   transition: none;
 }
 
+/* Set by Magnetic. The content leans a little more than its button, for depth. */
+.lean,
+.lean a > * {
+  transition: translate 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lean {
+  translate: var(--mx, 0) var(--my, 0);
+}
+
+.lean a > * {
+  translate: calc(var(--mx, 0px) * 0.35) calc(var(--my, 0px) * 0.35);
+}
+
 @keyframes lift {
   from { transform: translateY(0); }
   to { transform: translateY(-101%); }
@@ -79,5 +93,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .curtain, .cover, .item, .strip, .drift { animation: none; }
+  .lean, .lean a > * { translate: none; }
   .list li, .list[data-reveal="waiting"] li { opacity: 1; transform: none; transition: none; }
 }
