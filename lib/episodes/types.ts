@@ -16,4 +16,5 @@ export interface Episode {
   durationMs?: number | null;
   topic?: string;
   appleUrl?: string | null;
+  pageUrl?: string | null; // RSS <link> — redirects to the exact Spotify episode
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllEpisodes, getEpisodeBySlug } from "@/lib/episodes/feed";
+import { getPlatformLinks } from "@/lib/episodes/platform-links";
 
 export const revalidate = 3600;
 
@@ -105,6 +106,7 @@ export default async function EpisodePage({ params }: Props) {
   const episode = await getEpisodeBySlug(slug);
   if (!episode) notFound();
 
+  const links = await getPlatformLinks(episode);
   const artwork = episode.artworkUrl ?? episode.thumbnailUrl;
   const duration = formatDuration(episode.durationMs);
   const parsed = parseDescription(episode.description, episode.guest);
@@ -171,7 +173,7 @@ export default async function EpisodePage({ params }: Props) {
               {/* Platform links */}
               <div className="flex flex-wrap items-center gap-2">
                 <a
-                  href={episode.spotifyUrl ?? "https://open.spotify.com/show/1t25iC8KdPXDZ9BUr1KgxY"}
+                  href={links.spotify}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/70 hover:text-white bg-zinc-900 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200"
@@ -181,7 +183,7 @@ export default async function EpisodePage({ params }: Props) {
                 </a>
 
                 <a
-                  href={episode.youtubeUrl ?? "https://www.youtube.com/@SwapPodcast"}
+                  href={links.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/70 hover:text-white bg-zinc-900 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200"
@@ -191,7 +193,7 @@ export default async function EpisodePage({ params }: Props) {
                 </a>
 
                 <a
-                  href={episode.appleUrl ?? "https://podcasts.apple.com/ar/podcast/swap-podcast/id1830727081"}
+                  href={links.apple}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-white/70 hover:text-white bg-zinc-900 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200"

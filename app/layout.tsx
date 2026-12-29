@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Poppins, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import InitialOverlay from "@/components/providers/InitialOverlay";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -65,7 +64,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <InitialOverlay />
         {children}
         <Analytics />
       </body>

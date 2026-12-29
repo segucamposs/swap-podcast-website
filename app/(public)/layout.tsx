@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StickyHeader from "@/components/layout/StickyHeader";
+import InitialOverlay from "@/components/providers/InitialOverlay";
 import LenisProvider from "@/components/providers/LenisProvider";
 import PageTransition from "@/components/providers/PageTransition";
 
@@ -11,6 +12,7 @@ export default function PublicLayout({
 }) {
   return (
     <LenisProvider>
+      <InitialOverlay />
       <PageTransition />
       <StickyHeader />
       <Navbar />

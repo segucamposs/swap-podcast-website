@@ -1,7 +1,7 @@
 /**
  * Live episode data from the podcast RSS feed (Anchor/Spotify).
  * Always up-to-date — unlike the iTunes API which can lag by days.
- * Revalidates every hour. Falls back to static data if unreachable.
+ * Revalidates every 5 minutes, so a new episode is live when its story goes up. Falls back to static data if unreachable.
  */
 import { cache } from "react";
 import type { Episode } from "./types";
@@ -80,7 +80,7 @@ function durationToMs(duration: string): number | null {
 
 // ─── Supabase episode links ───────────────────────────────────────────────────
 
-type EpisodeLinks = Record<string, { spotifyUrl?: string; youtubeUrl?: string; appleUrl?: string }>;
+type EpisodeLinks = Record<string, { spotifyUrl?: string; youtubeUrl?: string }>;
 
 async function getEpisodeLinks(): Promise<EpisodeLinks> {
   const supabase = getSupabaseClient();
@@ -88,8 +88,9 @@ async function getEpisodeLinks(): Promise<EpisodeLinks> {
 
   const { data, error } = await supabase
     .from("episode_links")
-    .select("slug, spotify_url, youtube_url, apple_url");
+    .select("slug, spotify_url, youtube_url");
 
+  if (error) console.error("[feed] episode_links query failed:", error.message);
   if (error || !data) return {};
 
   return Object.fromEntries(
@@ -98,7 +99,6 @@ async function getEpisodeLinks(): Promise<EpisodeLinks> {
       {
         spotifyUrl: row.spotify_url ?? undefined,
         youtubeUrl: row.youtube_url ?? undefined,
-        appleUrl: row.apple_url ?? undefined,
       },
     ])
   );
@@ -112,7 +112,7 @@ async function getEpisodeLinks(): Promise<EpisodeLinks> {
 export const getAllEpisodes = cache(async (): Promise<Episode[]> => {
   try {
     const [rssRes, links] = await Promise.all([
-      fetch(RSS_FEED_URL, { next: { revalidate: 3600 } }),
+      fetch(RSS_FEED_URL, { next: { revalidate: 300 } }),
       getEpisodeLinks(),
     ]);
     if (!rssRes.ok) throw new Error(`RSS feed returned ${rssRes.status}`);
@@ -134,10 +134,12 @@ export const getAllEpisodes = cache(async (): Promise<Episode[]> => {
       const artworkUrl = rssAttr("itunes:image", "href", item);
       const durationStr = rssTag("itunes:duration", item);
       const epNumStr = rssTag("itunes:episode", item);
-      const epNum = parseInt(epNumStr, 10);
+      // Early titles carry the right number ("#7 ..."); the feed's own tag repeats some.
+      const epNum = parseInt(rawTitle.match(/^#(\d+)/)?.[1] ?? epNumStr, 10);
       const guid = rssTag("guid", item);
       const pubDate = rssTag("pubDate", item);
       const audioUrl = rssAttr("enclosure", "url", item);
+      const pageUrl = rssTag("link", item);
 
       const supabaseLink = links[slug];
       const overrideLink = episodeOverrides[slug];
@@ -156,13 +158,13 @@ export const getAllEpisodes = cache(async (): Promise<Episode[]> => {
           overrideLink?.spotifyUrl ??
           "https://open.spotify.com/show/1t25iC8KdPXDZ9BUr1KgxY",
         appleUrl:
-          supabaseLink?.appleUrl ??
           overrideLink?.appleUrl ??
           "https://podcasts.apple.com/ar/podcast/swap-podcast/id1830727081",
         publishedAt: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
         thumbnailUrl: artworkUrl || null,
         artworkUrl: artworkUrl || null,
         audioUrl: audioUrl || null,
+        pageUrl: pageUrl || null,
         durationMs: durationStr ? durationToMs(durationStr) : null,
         topic,
       } satisfies Episode;
@@ -185,6 +187,17 @@ export async function getLatestEpisode(): Promise<Episode | null> {
 export async function getEpisodeBySlug(slug: string): Promise<Episode | undefined> {
   const eps = await getAllEpisodes();
   return eps.find((ep) => ep.slug === slug);
+}
+
+export async function getEpisodeByNumber(episodeNumber: number): Promise<Episode | undefined> {
+  const eps = await getAllEpisodes();
+  return eps.find((ep) => ep.episodeNumber === episodeNumber);
+}
+
+/** Links stored by guest slug are ambiguous once a guest has come back. */
+export async function isReturningGuest(slug: string): Promise<boolean> {
+  const eps = await getAllEpisodes();
+  return eps.filter((ep) => ep.slug === slug).length > 1;
 }
 
 export async function getEpisodeCount(): Promise<number> {
